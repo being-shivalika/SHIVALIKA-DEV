@@ -1,0 +1,84 @@
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const navLinks = [
+    { name: 'Work', href: '#projects' },
+    { name: 'About', href: '#about' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Contact', href: '#contact' },
+  ];
+
+  return (
+    <header className="fixed top-0 left-0 w-full z-[100] bg-bg/80 backdrop-blur-md border-b border-border">
+      <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="#" className="font-sans font-bold text-lg tracking-tight text-text">
+          Shivalika
+        </a>
+
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-8">
+          {navLinks.map((link) => (
+            <a 
+              key={link.name} 
+              href={link.href}
+              className="text-sm font-medium text-text-muted hover:text-text transition-colors"
+            >
+              {link.name}
+            </a>
+          ))}
+          <a 
+            href="#contact"
+            className="flex items-center gap-1 font-semibold text-text hover:text-accent transition-colors"
+          >
+            Let's work together <span className="text-xl leading-none">→</span>
+          </a>
+        </nav>
+
+        {/* Mobile Toggle */}
+        <button 
+          className="md:hidden p-2 text-text"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle menu"
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile Nav */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-bg border-b border-border overflow-hidden"
+          >
+            <div className="flex flex-col px-6 py-6 gap-6">
+              {navLinks.map((link) => (
+                <a 
+                  key={link.name} 
+                  href={link.href}
+                  className="text-lg font-medium text-text"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.name}
+                </a>
+              ))}
+              <a 
+                href="#contact"
+                onClick={() => setIsOpen(false)}
+                className="inline-flex justify-center items-center px-6 py-3 mt-2 bg-accent text-white font-semibold rounded-full hover:bg-accent-hover transition-colors"
+              >
+                Let's work together
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
