@@ -1,45 +1,45 @@
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { name: 'Work', href: '#projects' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Contact', href: '#contact' },
+    { name: "Work", href: "#projects" },
+    { name: "About", href: "#about" },
+    { name: "Skills", href: "#skills" },
+    { name: "Contact", href: "#contact" },
   ];
 
   const scrollToSection = (e, href) => {
     e.preventDefault();
     setIsOpen(false);
-    
+
     // Handle home link
-    if (href === '#' || href === '') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (href === "#" || href === "") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
     // Extract ID (e.g., "#projects" -> "projects")
-    const targetId = href.replace('#', '');
+    const targetId = href.replace("#", "");
     const element = document.getElementById(targetId);
-    
+
     if (element) {
       // Add a small offset to account for the fixed navbar height (80px)
       const y = element.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      window.scrollTo({ top: y, behavior: "smooth" });
     }
   };
 
   return (
     <header className="fixed top-0 left-0 w-full z-[100] bg-bg/80 backdrop-blur-md border-b border-border">
       <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-        <a 
-          href="#" 
-          onClick={(e) => scrollToSection(e, '#')}
-          className="font-sans font-bold text-lg tracking-tight text-text"
+        <a
+          href="#"
+          onClick={(e) => scrollToSection(e, "#")}
+          className="font-sans font-bold text-lg tracking-tight text-text relative"
         >
           Shivalika
         </a>
@@ -47,8 +47,8 @@ export default function Navbar() {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a 
-              key={link.name} 
+            <a
+              key={link.name}
               href={link.href}
               onClick={(e) => scrollToSection(e, link.href)}
               className="text-sm font-medium text-text-muted hover:text-text transition-colors cursor-pointer"
@@ -56,9 +56,9 @@ export default function Navbar() {
               {link.name}
             </a>
           ))}
-          <a 
+          <a
             href="#contact"
-            onClick={(e) => scrollToSection(e, '#contact')}
+            onClick={(e) => scrollToSection(e, "#contact")}
             className="flex items-center gap-1 font-semibold text-text hover:text-accent transition-colors cursor-pointer"
           >
             Let's work together <span className="text-xl leading-none">→</span>
@@ -66,7 +66,7 @@ export default function Navbar() {
         </nav>
 
         {/* Mobile Toggle */}
-        <button 
+        <button
           className="md:hidden p-2 text-text"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
@@ -78,16 +78,16 @@ export default function Navbar() {
       {/* Mobile Nav */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
+            animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden bg-bg border-b border-border overflow-hidden"
           >
             <div className="flex flex-col px-6 py-6 gap-6">
               {navLinks.map((link) => (
-                <a 
-                  key={link.name} 
+                <a
+                  key={link.name}
                   href={link.href}
                   onClick={(e) => scrollToSection(e, link.href)}
                   className="text-lg font-medium text-text cursor-pointer"
@@ -95,9 +95,9 @@ export default function Navbar() {
                   {link.name}
                 </a>
               ))}
-              <a 
+              <a
                 href="#contact"
-                onClick={(e) => scrollToSection(e, '#contact')}
+                onClick={(e) => scrollToSection(e, "#contact")}
                 className="inline-flex justify-center items-center px-6 py-3 mt-2 bg-accent text-white font-semibold rounded-full hover:bg-accent-hover transition-colors cursor-pointer"
               >
                 Let's work together
