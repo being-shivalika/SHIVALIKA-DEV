@@ -12,10 +12,35 @@ export default function Navbar() {
     { name: 'Contact', href: '#contact' },
   ];
 
+  const scrollToSection = (e, href) => {
+    e.preventDefault();
+    setIsOpen(false);
+    
+    // Handle home link
+    if (href === '#' || href === '') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Extract ID (e.g., "#projects" -> "projects")
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    
+    if (element) {
+      // Add a small offset to account for the fixed navbar height (80px)
+      const y = element.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  };
+
   return (
     <header className="fixed top-0 left-0 w-full z-[100] bg-bg/80 backdrop-blur-md border-b border-border">
       <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-        <a href="#" className="font-sans font-bold text-lg tracking-tight text-text">
+        <a 
+          href="#" 
+          onClick={(e) => scrollToSection(e, '#')}
+          className="font-sans font-bold text-lg tracking-tight text-text"
+        >
           Shivalika
         </a>
 
@@ -25,14 +50,16 @@ export default function Navbar() {
             <a 
               key={link.name} 
               href={link.href}
-              className="text-sm font-medium text-text-muted hover:text-text transition-colors"
+              onClick={(e) => scrollToSection(e, link.href)}
+              className="text-sm font-medium text-text-muted hover:text-text transition-colors cursor-pointer"
             >
               {link.name}
             </a>
           ))}
           <a 
             href="#contact"
-            className="flex items-center gap-1 font-semibold text-text hover:text-accent transition-colors"
+            onClick={(e) => scrollToSection(e, '#contact')}
+            className="flex items-center gap-1 font-semibold text-text hover:text-accent transition-colors cursor-pointer"
           >
             Let's work together <span className="text-xl leading-none">→</span>
           </a>
@@ -62,16 +89,16 @@ export default function Navbar() {
                 <a 
                   key={link.name} 
                   href={link.href}
-                  className="text-lg font-medium text-text"
-                  onClick={() => setIsOpen(false)}
+                  onClick={(e) => scrollToSection(e, link.href)}
+                  className="text-lg font-medium text-text cursor-pointer"
                 >
                   {link.name}
                 </a>
               ))}
               <a 
                 href="#contact"
-                onClick={() => setIsOpen(false)}
-                className="inline-flex justify-center items-center px-6 py-3 mt-2 bg-accent text-white font-semibold rounded-full hover:bg-accent-hover transition-colors"
+                onClick={(e) => scrollToSection(e, '#contact')}
+                className="inline-flex justify-center items-center px-6 py-3 mt-2 bg-accent text-white font-semibold rounded-full hover:bg-accent-hover transition-colors cursor-pointer"
               >
                 Let's work together
               </a>
