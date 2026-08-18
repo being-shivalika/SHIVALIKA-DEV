@@ -22,7 +22,7 @@ export const projects = [
     ],
     live: "https://opti-mandi.vercel.app/",
     code: "https://github.com/being-shivalika/OptiMandi",
-    image: "/placeholders/optimandi.png"
+    image: "/optimandi.png"
   },
   {
     id: "mmdu-incentive-management",
@@ -46,7 +46,7 @@ export const projects = [
     ],
     live: "#",
     code: "#",
-    image: "/placeholders/mmdu.png",
+    image: "/MMDU.png",
     caseStudy: {
       context: "What the existing university process looked like and why digitization was needed.",
       problem: "The operational problems caused by fragmented/manual submission and review workflows.",
@@ -58,7 +58,7 @@ export const projects = [
       currentStatus: "The project is actively being refined."
     },
     images: {
-      heroImage: "/placeholders/mmdu-hero.png"
+      heroImage: "/mmdu-hero.png"
     }
   },
   {
@@ -70,7 +70,7 @@ export const projects = [
     overview: "A responsive web application built to interface with NASA's public APIs, allowing users to search, view, and save astronomical imagery and data.",
     live: "https://#",
     code: "https://github.com/being-shivalika",
-    image: "/placeholders/nasa.png"
+    image: "/nasa.png"
   },
   {
     id: "skillsphere",
@@ -81,7 +81,7 @@ export const projects = [
     overview: "SkillSphere is a full-stack freelance marketplace designed around the complete hiring workflow between clients and freelancers.",
     live: "https://skill-sphere-gules.vercel.app/",
     code: "https://github.com/being-shivalika/Nayoda",
-    image: "/placeholders/skillsphere.png"
+    image: "/skillsphere.png"
   },
   {
     id: "creators-hub",
@@ -92,7 +92,7 @@ export const projects = [
     overview: "A creator-focused web application for organizing digital content and creator workflows, built with React and focused on structured dashboard interfaces, reusable components, responsive layouts, and practical content-management interactions. Shows ability to build practical product interfaces beyond landing pages and conventional dashboards.",
     live: "#",
     code: "https://github.com/being-shivalika",
-    image: "/placeholders/creators-hub.png"
+    image: "/creatorshub.png"
   },
   {
     id: "brutalism",
@@ -103,7 +103,7 @@ export const projects = [
     overview: "An experimental frontend project exploring brutalist web design through unconventional layouts, typography, asymmetry, spacing, visual hierarchy, and interaction. Shows frontend creativity and willingness to deliberately move away from conventional UI patterns while maintaining a usable interface.",
     live: "https://final-temp.vercel.app/",
     code: "https://github.com/being-shivalika/Brutalizm-p1",
-    image: "/placeholders/brutalism.png"
+    image: "/brutalizm.png"
   },
   {
     id: "municipal-dashboard",
@@ -114,7 +114,7 @@ export const projects = [
     overview: "A dashboard-oriented web application concept focused on presenting municipal and administrative information through structured navigation, data-heavy interfaces, reusable components, and clear information hierarchy. Shows ability to design interfaces for information-heavy operational systems rather than only consumer-facing websites.",
     live: "#",
     code: "https://github.com/being-shivalika",
-    image: "/placeholders/municipal.png"
+    image: "/muncipal-dashboard.png"
   }
 ];
 

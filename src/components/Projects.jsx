@@ -55,10 +55,17 @@ export default function Projects() {
                 <Tape rotate={-2} className="-top-4 left-1/4" />
                 
                 <div className="w-full max-w-md aspect-[4/3] bg-[#0A0A0A] p-2 shadow-paper border border-border/40 rotate-1 relative z-10">
-                   <div className="absolute inset-2 border border-white/10 rounded-sm"></div>
-                   <div className="w-full h-full flex flex-col items-center justify-center text-white/50 relative overflow-hidden">
+                   <div className="absolute inset-2 border border-white/10 rounded-sm z-20 pointer-events-none"></div>
+                   <div className="w-full h-full flex flex-col items-center justify-center text-white/50 relative overflow-hidden bg-[#0A0A0A]">
+                     
+                     {/* Placeholder as Loading State / Background */}
                      <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(circle at center, white 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
                      <span className="font-mono text-sm tracking-widest uppercase z-10 text-center px-4">OptiMandi AI Engine</span>
+                     
+                     {/* Actual Image overlay */}
+                     {mainProjects[0].image && (
+                       <img src={mainProjects[0].image} alt={mainProjects[0].title} className="w-full h-full object-cover absolute inset-0 z-10" />
+                     )}
                    </div>
                 </div>
 
@@ -129,19 +136,28 @@ export default function Projects() {
                 <div className="absolute inset-0 bg-olive/10 border-l-[16px] border-olive -skew-y-2 z-0"></div>
                 
                 <DraggableObject initialRotate={2} className="relative z-10 w-4/5 aspect-[4/3] bg-white p-2 shadow-paper border border-border">
-                  <div className="w-full h-full bg-bg-alt flex flex-col border border-border/50 overflow-hidden">
-                     <div className="w-full h-6 bg-border/30 border-b border-border/50 flex items-center px-2">
-                       <div className="w-2 h-2 rounded-full bg-border mr-1"></div>
-                       <div className="w-2 h-2 rounded-full bg-border mr-1"></div>
-                       <div className="w-2 h-2 rounded-full bg-border"></div>
-                     </div>
-                     <div className="flex-1 p-2 grid grid-cols-3 gap-2">
-                       <div className="col-span-1 bg-border/20"></div>
-                       <div className="col-span-2 grid grid-rows-2 gap-2">
-                          <div className="bg-border/20"></div>
-                          <div className="bg-border/20"></div>
+                  <div className="w-full h-full bg-bg-alt flex flex-col border border-border/50 overflow-hidden relative">
+                     
+                     {/* Placeholder as Loading State */}
+                     <div className="w-full h-full absolute inset-0 flex flex-col z-0">
+                       <div className="w-full h-6 bg-border/30 border-b border-border/50 flex items-center px-2">
+                         <div className="w-2 h-2 rounded-full bg-border mr-1"></div>
+                         <div className="w-2 h-2 rounded-full bg-border mr-1"></div>
+                         <div className="w-2 h-2 rounded-full bg-border"></div>
+                       </div>
+                       <div className="flex-1 p-2 grid grid-cols-3 gap-2">
+                         <div className="col-span-1 bg-border/20"></div>
+                         <div className="col-span-2 grid grid-rows-2 gap-2">
+                            <div className="bg-border/20"></div>
+                            <div className="bg-border/20"></div>
+                         </div>
                        </div>
                      </div>
+
+                     {/* Actual Image overlay */}
+                     {mainProjects[1].image && !mainProjects[1].image.includes('placeholders') && (
+                       <img src={mainProjects[1].image} alt={mainProjects[1].title} className="w-full h-full object-cover absolute inset-0 z-10" />
+                     )}
                   </div>
                 </DraggableObject>
               </div>
@@ -173,9 +189,15 @@ export default function Projects() {
                      
                      <div className="w-full aspect-[16/10] bg-white p-3 shadow-paper border border-border mb-6 relative overflow-hidden transition-transform duration-500 md:group-hover:scale-[1.02]">
                        <div className="w-full h-full bg-bg flex items-center justify-center border border-border/50 relative overflow-hidden">
-                         {/* Placeholder for real image */}
-                         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, black 1px, transparent 0)', backgroundSize: '16px 16px' }}></div>
-                         <span className="font-mono text-sm text-text-muted z-10 text-center px-4">{proj.title} Preview</span>
+                         
+                         {/* Placeholder as Loading State */}
+                         <div className="absolute inset-0 opacity-10 z-0" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, black 1px, transparent 0)', backgroundSize: '16px 16px' }}></div>
+                         <span className="font-mono text-sm text-text-muted z-0 text-center px-4">{proj.title} Preview</span>
+                         
+                         {/* Actual Image overlay */}
+                         {proj.image && (
+                           <img src={proj.image} alt={proj.title} className="w-full h-full object-cover absolute inset-0 z-10" />
+                         )}
                        </div>
                        
                        {/* Decorative tape for scrapbook feel */}
