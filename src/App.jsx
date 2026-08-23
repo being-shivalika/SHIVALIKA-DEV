@@ -1,24 +1,20 @@
-
-import Hero from "./components/Hero";
-import Services from "./components/Services";
-import Projects from "./components/Projects";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Contact from "./components/Contact";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import CaseStudyMMDU from "./pages/CaseStudyMMDU";
+import ScrollToTop from "./components/ScrollToTop";
 
 export default function App() {
   return (
-    <div className="bg-bg text-text font-sans min-h-screen selection:bg-accent selection:text-white">
-      <Navbar />
-      <main className="relative z-10 w-full flex flex-col pt-24">
-        <Hero />
-        <Services />
-        <Projects />
-        <About />
-        <Skills />
-        <Contact />
-      </main>
-    </div>
+    <Router>
+      <ScrollToTop />
+      <div className="bg-bg text-text font-sans min-h-screen selection:bg-accent selection:text-white">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/case-studies/mmdu" element={<CaseStudyMMDU />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }

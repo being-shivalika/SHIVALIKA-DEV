@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-24 md:py-32 bg-bg relative overflow-hidden"
+      className="py-20 md:py-32 bg-bg relative overflow-hidden"
     >
       {/* Decorative background tape */}
       <Tape rotate={-10} className="top-10 right-20 w-24 opacity-50" />
@@ -68,6 +68,12 @@ export default function Contact() {
             <div className="bg-white px-3 py-1 text-xs font-bold border border-border shadow-sticker">
               say hi!
             </div>
+          </DraggableObject>
+          <DraggableObject
+            initialRotate={0}
+            className="absolute -top-16 -left-2 md:-left-8 z-20"
+          >
+            <img src="/cat5.png" alt="cat" className="w-20 md:w-28 pointer-events-none" />
           </DraggableObject>
         </motion.div>
 

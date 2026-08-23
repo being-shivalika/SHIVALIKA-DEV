@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLocation, useNavigate, Link } from "react-router-dom";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const navLinks = [
     { name: "Work", href: "#projects" },
@@ -16,21 +19,25 @@ export default function Navbar() {
     e.preventDefault();
     setIsOpen(false);
 
-    // Handle home link
-    if (href === "#" || href === "") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (location.pathname !== "/") {
+      navigate("/" + href);
       return;
     }
 
-    // Extract ID (e.g., "#projects" -> "projects")
-    const targetId = href.replace("#", "");
-    const element = document.getElementById(targetId);
+    setTimeout(() => {
+      if (href === "#" || href === "") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
 
-    if (element) {
-      // Add a small offset to account for the fixed navbar height (80px)
-      const y = element.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
+      const targetId = href.replace("#", "");
+      const element = document.getElementById(targetId);
+
+      if (element) {
+        const y = element.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }, 50);
   };
 
   return (
@@ -84,13 +91,13 @@ export default function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden bg-bg border-b border-border overflow-hidden"
           >
-            <div className="flex flex-col px-6 py-6 gap-6">
+            <div className="flex flex-col px-6 py-6 gap-2">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(e) => scrollToSection(e, link.href)}
-                  className="text-lg font-medium text-text cursor-pointer"
+                  className="block w-full py-3 text-xl font-medium text-text cursor-pointer"
                 >
                   {link.name}
                 </a>
@@ -98,7 +105,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={(e) => scrollToSection(e, "#contact")}
-                className="inline-flex justify-center items-center px-6 py-3 mt-2 bg-accent text-white font-semibold rounded-full hover:bg-accent-hover transition-colors cursor-pointer"
+                className="inline-flex justify-center items-center px-6 py-4 mt-4 w-full bg-accent text-white font-semibold rounded-full hover:bg-accent-hover transition-colors cursor-pointer text-lg"
               >
                 Let's work together
               </a>

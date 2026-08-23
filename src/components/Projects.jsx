@@ -3,9 +3,10 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { projects } from "../data/portfolioData";
 import { ExternalLink, GitBranch } from "lucide-react";
 import { DraggableObject, Sticker, Tape } from "./Interactive";
+import CaseStudiesSection from "./CaseStudiesSection";
 
 export default function Projects() {
-  const mainProjects = projects.slice(0, 2);
+  const mainProjects = projects.slice(0, 1);
   const deckProjects = projects.slice(2);
 
   const targetRef = useRef(null);
@@ -146,90 +147,16 @@ export default function Projects() {
             </div>
           )}
 
-          {/* Main Project 2: MMDU Incentive Management (Olive background block layout) */}
-          {mainProjects[1] && (
-            <div className="relative flex flex-col md:flex-row items-start gap-12 md:gap-16">
-              <div className="w-full md:w-1/2 order-2 md:order-1 flex flex-col pt-8">
-                <h4 className="text-3xl font-bold mb-2">
-                  {mainProjects[1].title}
-                </h4>
-                <p className="font-mono text-sm text-text-muted mb-6 uppercase tracking-wider">
-                  {mainProjects[1].description}
-                </p>
-                <p className="text-text leading-relaxed mb-8 max-w-md">
-                  {mainProjects[1].overview}
-                </p>
-
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {mainProjects[1].tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs font-medium text-text-muted underline decoration-border underline-offset-4"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex gap-6 items-center">
-                  <a
-                    href={mainProjects[1].live}
-                    className="inline-flex items-center gap-1 font-bold hover:text-accent transition-colors"
-                  >
-                    Read Case Study{" "}
-                    <span className="font-mono text-sm font-normal text-text-muted">
-                      ↗
-                    </span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="w-full md:w-1/2 order-1 md:order-2 relative min-h-[350px] flex justify-center items-center">
-                <div className="absolute inset-0 bg-olive/10 border-l-[16px] border-olive -skew-y-2 z-0"></div>
-
-                <DraggableObject
-                  initialRotate={2}
-                  className="relative z-10 w-4/5 aspect-[4/3] bg-white p-2 shadow-paper border border-border"
-                >
-                  <div className="w-full h-full bg-bg-alt flex flex-col border border-border/50 overflow-hidden relative">
-                    {/* Placeholder as Loading State */}
-                    <div className="w-full h-full absolute inset-0 flex flex-col z-0">
-                      <div className="w-full h-6 bg-border/30 border-b border-border/50 flex items-center px-2">
-                        <div className="w-2 h-2 rounded-full bg-border mr-1"></div>
-                        <div className="w-2 h-2 rounded-full bg-border mr-1"></div>
-                        <div className="w-2 h-2 rounded-full bg-border"></div>
-                      </div>
-                      <div className="flex-1 p-2 grid grid-cols-3 gap-2">
-                        <div className="col-span-1 bg-border/20"></div>
-                        <div className="col-span-2 grid grid-rows-2 gap-2">
-                          <div className="bg-border/20"></div>
-                          <div className="bg-border/20"></div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Actual Image overlay */}
-                    {mainProjects[1].image &&
-                      !mainProjects[1].image.includes("placeholders") && (
-                        <img
-                          src={mainProjects[1].image}
-                          alt={mainProjects[1].title}
-                          className="w-full h-full object-cover absolute inset-0 z-10"
-                        />
-                      )}
-                  </div>
-                </DraggableObject>
-              </div>
-            </div>
-          )}
+          </div>
         </div>
-      </div>
 
-      {/* Horizontal Pinned Scroll Deck for the rest of projects */}
+        <CaseStudiesSection />
+
+      {/* DESKTOP: Horizontal Pinned Scroll Deck */}
       {deckProjects.length > 0 && (
         <div
           ref={targetRef}
-          className="h-[400vh] relative mt-24 md:mt-32 border-t border-border/50 bg-bg"
+          className="hidden md:block h-[400vh] relative mt-24 md:mt-32 border-t border-border/50 bg-bg"
         >
           <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden py-16 md:py-0">
             <div className="max-w-6xl mx-auto px-6 w-full mb-8 md:mb-12 flex items-center justify-between z-20 relative">
@@ -241,15 +168,36 @@ export default function Projects() {
               </p>
             </div>
 
-            <div className="w-full overflow-hidden flex pb-8 md:pb-0">
+            <div className="w-full overflow-hidden flex pb-0">
               <motion.div
                 style={{ x }}
-                className="flex gap-6 md:gap-16 px-6 md:px-[10%] w-max relative z-10"
+                className="flex gap-12 px-[10%] w-max relative z-10"
               >
+                {/* Fun Custom Slide: Deadpool at the Start */}
+                <div className="w-120 h-[45vh] md:h-[50vh] flex-shrink-0 flex items-center justify-center group m-0 p-0">
+                  <div className="flex flex-row items-center justify-center h-full w-auto relative mr-10 p-0">
+                    <DraggableObject
+                      initialRotate={0}
+                      className="relative z-10 h-full w-auto m-0 p-0"
+                    >
+                      <div>
+                        <label className="font-mono text-sm text-text-muted block mb-2">
+                          Swipe to Explore
+                        </label>
+                      </div>
+                      <img
+                        src="/deadpool.png"
+                        alt="Deadpool"
+                        className="h-full w-auto object-contain pointer-events-none drop-shadow-xl"
+                      />
+                    </DraggableObject>
+                  </div>
+                </div>
+
                 {deckProjects.map((proj, idx) => (
                   <div
                     key={proj.id}
-                    className="w-[85vw] md:w-[45vw] lg:w-[40vw] flex-shrink-0 flex flex-col group"
+                    className="w-[45vw] lg:w-[40vw] flex-shrink-0 flex flex-col group m-0"
                   >
                     <div className="w-full aspect-[16/10] bg-white p-3 shadow-paper border border-border mb-6 relative overflow-hidden transition-transform duration-500 md:group-hover:scale-[1.02]">
                       <div className="w-full h-full bg-bg flex items-center justify-center border border-border/50 relative overflow-hidden">
@@ -310,7 +258,134 @@ export default function Projects() {
                     </div>
                   </div>
                 ))}
+
+                {/* Fun Custom Slide: Inosuke at the End */}
+                <div className="w-auto h-[45vh] md:h-[50vh] flex-shrink-0 flex items-center justify-center group m-0 p-0">
+                  <div className="flex flex-row items-center justify-center h-full w-auto relative m-0 p-0">
+                    <DraggableObject
+                      initialRotate={0}
+                      className="relative z-20 h-full w-auto m-0 p-0"
+                    >
+                      <img
+                        src="/inosuke.png"
+                        alt="Inosuke"
+                        className="h-full w-auto object-contain pointer-events-none drop-shadow-xl"
+                      />
+                    </DraggableObject>
+                  </div>
+                </div>
               </motion.div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MOBILE: Native Horizontal Swipe Deck (Manual Carousel) */}
+      {deckProjects.length > 0 && (
+        <div className="md:hidden bg-bg py-16 border-t border-border/50">
+          <div className="px-6 w-full mb-8 flex items-center justify-between">
+            <h3 className="text-3xl font-extrabold tracking-tight text-text">
+              Other Work
+            </h3>
+            <p className="font-mono text-sm text-text-muted">Swipe →</p>
+          </div>
+
+          <div
+            className="w-full overflow-x-auto snap-x snap-mandatory flex gap-6 px-6 pb-8"
+            style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
+          >
+            {/* Fun Custom Slide: Deadpool at the Start (MOBILE) */}
+            <div className="w-auto h-[45vh] flex-shrink-0 flex items-center justify-center snap-center m-0 p-0">
+              <div className="flex flex-row items-center justify-center h-full w-auto relative m-0 p-0">
+                <DraggableObject
+                  initialRotate={0}
+                  className="relative z-10 h-full w-auto m-0 p-0"
+                >
+                  <img
+                    src="/deadpool.png"
+                    alt="Deadpool"
+                    className="h-full w-auto object-contain pointer-events-none drop-shadow-xl"
+                  />
+                </DraggableObject>
+              </div>
+            </div>
+
+            {deckProjects.map((proj, idx) => (
+              <div
+                key={proj.id}
+                className="w-[85vw] flex-shrink-0 flex flex-col snap-center"
+              >
+                <div className="w-full aspect-[16/10] bg-white p-3 shadow-paper border border-border mb-6 relative overflow-hidden">
+                  <div className="w-full h-full bg-bg flex items-center justify-center border border-border/50 relative overflow-hidden">
+                    {/* Placeholder as Loading State */}
+                    <div
+                      className="absolute inset-0 opacity-10 z-0"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(circle at 2px 2px, black 1px, transparent 0)",
+                        backgroundSize: "16px 16px",
+                      }}
+                    ></div>
+                    <span className="font-mono text-sm text-text-muted z-0 text-center px-4">
+                      {proj.title} Preview
+                    </span>
+
+                    {/* Actual Image overlay */}
+                    {proj.image && (
+                      <img
+                        src={proj.image}
+                        alt={proj.title}
+                        className="w-full h-full object-cover absolute inset-0 z-10"
+                      />
+                    )}
+                  </div>
+
+                  {idx % 2 === 0 ? (
+                    <Tape rotate={-10} className="top-0 left-10" />
+                  ) : (
+                    <Tape rotate={15} className="bottom-2 right-10" />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-3">
+                  <div>
+                    <h4 className="text-2xl font-bold mb-1">{proj.title}</h4>
+                    <p className="text-text-muted text-sm">
+                      {proj.description}
+                    </p>
+                  </div>
+                  <div className="flex gap-4">
+                    <a
+                      href={proj.live}
+                      className="inline-flex items-center gap-1 font-bold text-text hover:text-accent transition-colors"
+                    >
+                      Demo <ExternalLink size={14} />
+                    </a>
+                    <a
+                      href={proj.code}
+                      className="inline-flex items-center gap-1 font-medium text-text-muted hover:text-text transition-colors"
+                    >
+                      Code <GitBranch size={14} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {/* Fun Custom Slide: Inosuke at the End (MOBILE) */}
+            <div className="w-auto h-[45vh] flex-shrink-0 flex items-center justify-center snap-center m-0 p-0">
+              <div className="flex flex-row items-center justify-center h-full w-auto relative m-0 p-0">
+                <DraggableObject
+                  initialRotate={0}
+                  className="relative z-20 h-full w-auto m-0 p-0"
+                >
+                  <img
+                    src="/inosuke.png"
+                    alt="Inosuke"
+                    className="h-full w-auto object-contain pointer-events-none drop-shadow-xl"
+                  />
+                </DraggableObject>
+              </div>
             </div>
           </div>
         </div>

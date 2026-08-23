@@ -27,11 +27,21 @@ export default function About() {
   return (
     <section
       id="about"
-      className="py-24 md:py-32 bg-bg border-t border-border relative overflow-hidden"
+      className="py-20 md:py-32 bg-bg border-t border-border relative overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-6 space-y-32 relative z-10">
         {/* ABOUT ME - Notebook style */}
-        <div className="flex flex-col md:flex-row gap-16 md:gap-24 items-start">
+        <div className="flex flex-col md:flex-row gap-16 md:gap-24 items-start relative">
+          <DraggableObject
+            initialRotate={0}
+            className="absolute -top-12 right-0 md:right-16 z-20"
+          >
+            <img
+              src="/cat2.0.png"
+              alt="cat"
+              className="w-24 md:w-32 pointer-events-none"
+            />
+          </DraggableObject>
           <div className="w-full md:w-5/12 relative">
             <div className="relative w-full max-w-[300px] mx-auto md:mx-0">
               {/* Notebook paper background */}
@@ -48,7 +58,7 @@ export default function About() {
 
                 <div className="ml-8 mt-4 relative flex-1 border border-border/40 bg-bg overflow-hidden">
                   <img
-                    src="IMG2.png"
+                    src="cat.png"
                     alt="Shivalika Mehra"
                     className="w-full h-full object-cover filter contrast-[1.02]"
                   />

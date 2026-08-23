@@ -4,8 +4,8 @@ export function DraggableObject({ children, className, style, initialRotate = 0,
   return (
     <motion.div
       drag
-      dragConstraints={{ left: -50, right: 50, top: -50, bottom: 50 }}
-      dragElastic={0.2}
+      dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+      dragElastic={0.3}
       whileDrag={{ scale: 1.05, cursor: "grabbing" }}
       whileHover={{ scale: 1.02 }}
       initial={{ rotate: initialRotate, x: initialX, y: initialY }}

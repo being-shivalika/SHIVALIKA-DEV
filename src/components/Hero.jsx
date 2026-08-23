@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden pt-27 pb-16 bg-bg selection:bg-butter selection:text-text"
+      className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-32 bg-bg selection:bg-butter selection:text-text"
     >
       {/* Background Grid Pattern (very subtle) */}
       <div
@@ -71,7 +71,7 @@ export default function Hero() {
         </div>
 
         {/* Right: Visual Desk / Collage */}
-        <div className="w-full md:w-[45%] h-[400px] md:h-[500px] relative mt-16 md:mt-0">
+        <div className="w-full md:w-[45%] h-[340px] md:h-[500px] relative mt-16 mb-12 md:mt-0 md:mb-0">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -102,8 +102,15 @@ export default function Hero() {
 
             {/* Scattered Objects */}
             <DraggableObject
+              initialRotate={0}
+              className="absolute -top-6 left-0 md:-left-12 z-20"
+            >
+              <img src="/cat6.png" alt="cat" className="w-16 md:w-24 pointer-events-none" />
+            </DraggableObject>
+
+            <DraggableObject
               initialRotate={8}
-              className="absolute -right-2 top-8 z-20 hidden md:block"
+              className="absolute right-0 md:-right-2 top-8 z-20 hidden md:block"
             >
               <Sticker
                 text="probably overthinking this"
@@ -111,13 +118,13 @@ export default function Hero() {
               />
             </DraggableObject>
 
-            <div className="absolute -left-4 md:-left-10 top-1/4 z-0">
+            <div className="absolute left-0 md:-left-10 top-1/4 z-0">
               <div className="w-24 h-24 bg-butter/30 rounded-full blur-xl"></div>
             </div>
 
             <DraggableObject
               initialRotate={-4}
-              className="absolute right-4 md:right-10 bottom-6 z-20"
+              className="absolute right-4 md:right-10 bottom-10 md:bottom-6 z-20"
             >
               <Note
                 rotate={-4}
@@ -130,7 +137,7 @@ export default function Hero() {
 
             <DraggableObject
               initialRotate={15}
-              className="absolute left-4 md:-left-4 bottom-16 md:bottom-24 z-30 w-12 h-12 bg-butter flex items-center justify-center text-xl shadow-sticker"
+              className="absolute left-4 md:-left-4 bottom-20 md:bottom-24 z-30 w-12 h-12 bg-butter flex items-center justify-center text-xl shadow-sticker"
             >
               ✨
             </DraggableObject>
