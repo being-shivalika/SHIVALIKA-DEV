@@ -103,7 +103,7 @@ export default function Hero() {
             {/* Scattered Objects */}
             <DraggableObject
               initialRotate={0}
-              className="absolute -top-6 left-0 md:-left-12 z-20"
+              className="absolute -top-6 left-10 md:-left-12 z-20"
             >
               <img src="/cat6.png" alt="cat" className="w-16 md:w-24 pointer-events-none" />
             </DraggableObject>
@@ -124,7 +124,7 @@ export default function Hero() {
 
             <DraggableObject
               initialRotate={-4}
-              className="absolute right-4 md:right-10 bottom-10 md:bottom-6 z-20"
+              className="absolute left-10 md:left-auto md:right-10 -bottom-2 md:bottom-6 z-20"
             >
               <Note
                 rotate={-4}
@@ -137,7 +137,7 @@ export default function Hero() {
 
             <DraggableObject
               initialRotate={15}
-              className="absolute left-4 md:-left-4 bottom-20 md:bottom-24 z-30 w-12 h-12 bg-butter flex items-center justify-center text-xl shadow-sticker"
+              className="absolute left-10 md:-left-4 bottom-20 md:bottom-24 z-30 w-12 h-12 bg-butter flex items-center justify-center text-xl shadow-sticker"
             >
               ✨
             </DraggableObject>

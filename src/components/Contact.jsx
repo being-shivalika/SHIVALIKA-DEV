@@ -63,7 +63,7 @@ export default function Contact() {
           </a>
           <DraggableObject
             initialRotate={12}
-            className="absolute -bottom-6 -right-4 z-20 hidden md:block"
+            className="absolute -bottom-6 left-10 md:left-auto md:-right-4 z-20"
           >
             <div className="bg-white px-3 py-1 text-xs font-bold border border-border shadow-sticker">
               say hi!
@@ -71,7 +71,7 @@ export default function Contact() {
           </DraggableObject>
           <DraggableObject
             initialRotate={0}
-            className="absolute -top-16 -left-2 md:-left-8 z-20"
+            className="absolute -top-16 left-6 md:-left-8 z-20"
           >
             <img src="/cat5.png" alt="cat" className="w-20 md:w-28 pointer-events-none" />
           </DraggableObject>

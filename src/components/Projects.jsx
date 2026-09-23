@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { projects } from "../data/portfolioData";
-import { ExternalLink, GitBranch } from "lucide-react";
+import { ExternalLink, GitBranch, ChevronLeft, ChevronRight } from "lucide-react";
 import { DraggableObject, Sticker, Tape } from "./Interactive";
 import CaseStudiesSection from "./CaseStudiesSection";
 
@@ -10,6 +10,7 @@ export default function Projects() {
   const deckProjects = projects.slice(2);
 
   const targetRef = useRef(null);
+  const mobileCarouselRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: targetRef,
     offset: ["start start", "end end"],
@@ -287,10 +288,40 @@ export default function Projects() {
             <h3 className="text-3xl font-extrabold tracking-tight text-text">
               Other Work
             </h3>
-            <p className="font-mono text-sm text-text-muted">Swipe →</p>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => {
+                  if (mobileCarouselRef.current) {
+                    mobileCarouselRef.current.scrollBy({
+                      left: -window.innerWidth * 0.85,
+                      behavior: "smooth",
+                    });
+                  }
+                }}
+                className="w-10 h-10 rounded-full border border-border flex items-center justify-center bg-white shadow-sm active:scale-95 transition-transform"
+                aria-label="Scroll left"
+              >
+                <ChevronLeft size={20} />
+              </button>
+              <button
+                onClick={() => {
+                  if (mobileCarouselRef.current) {
+                    mobileCarouselRef.current.scrollBy({
+                      left: window.innerWidth * 0.85,
+                      behavior: "smooth",
+                    });
+                  }
+                }}
+                className="w-10 h-10 rounded-full border border-border flex items-center justify-center bg-white shadow-sm active:scale-95 transition-transform"
+                aria-label="Scroll right"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
           </div>
 
           <div
+            ref={mobileCarouselRef}
             className="w-full overflow-x-auto snap-x snap-mandatory flex gap-6 px-6 pb-8"
             style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
           >

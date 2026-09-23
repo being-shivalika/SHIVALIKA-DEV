@@ -90,7 +90,7 @@ export default function Services() {
               </div>
             </div>
 
-            <DraggableObject initialRotate={8} className="absolute bottom-10 right-2 md:-right-10 z-20">
+            <DraggableObject initialRotate={8} className="absolute bottom-10 left-10 md:left-auto md:-right-10 z-20">
                <Sticker text="complex state" colorClass="bg-butter" />
             </DraggableObject>
           </div>

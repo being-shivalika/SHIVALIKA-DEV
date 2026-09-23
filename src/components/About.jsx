@@ -34,7 +34,7 @@ export default function About() {
         <div className="flex flex-col md:flex-row gap-16 md:gap-24 items-start relative">
           <DraggableObject
             initialRotate={0}
-            className="absolute -top-12 right-0 md:right-16 z-20"
+            className="absolute -top-12 right-10 md:right-16 z-20"
           >
             <img
               src="/cat2.0.png"
