@@ -154,5 +154,4 @@ export const contacts = [
     value: "linkedin.com/in/shivalikamehra",
     href: "https://linkedin.com",
   },
-  { label: "Resume", value: "Download PDF", href: "#" },
 ];

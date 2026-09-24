@@ -48,7 +48,7 @@ export default function Contact() {
           className="relative mb-20 w-full max-w-2xl"
         >
           <a
-            href="mailto:hello@shivalikamehra.dev"
+            href="mailto:shivalika271@gmail.com"
             className="block w-full bg-butter py-8 md:py-12 px-6 shadow-paper border border-border group hover:-translate-y-1 transition-transform"
           >
             <span className="block font-mono text-sm uppercase tracking-wider mb-2 opacity-60">
@@ -73,12 +73,18 @@ export default function Contact() {
             initialRotate={0}
             className="absolute -top-16 left-6 md:-left-8 z-20"
           >
-            <img src="/cat5.png" alt="cat" className="w-20 md:w-28 pointer-events-none" />
+            <img
+              src="/cat5.png"
+              alt="cat"
+              className="w-20 md:w-28 pointer-events-none"
+            />
           </DraggableObject>
         </motion.div>
 
         {/* Simple text links for socials */}
         <div className="flex flex-wrap justify-center gap-8 md:gap-16 mb-24">
+          <button>get started </button>
+
           <a
             href="https://github.com/being-shivalika"
             target="_blank"
@@ -97,15 +103,6 @@ export default function Contact() {
             className="text-lg font-bold hover:text-accent transition-colors flex items-center gap-1"
           >
             LinkedIn{" "}
-            <span className="font-mono text-sm font-normal text-text-muted">
-              ↗
-            </span>
-          </a>
-          <a
-            href="#"
-            className="text-lg font-bold hover:text-accent transition-colors flex items-center gap-1"
-          >
-            Resume{" "}
             <span className="font-mono text-sm font-normal text-text-muted">
               ↗
             </span>
