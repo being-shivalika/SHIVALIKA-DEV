@@ -99,10 +99,8 @@ export default function About() {
                 systems to understand the full picture.
               </p>
               <p>
-                I really enjoy the craft of building practical software. I don't
-                pretend to be a senior architect, but I care a lot about
-                building interfaces that feel intuitive, load fast, and are easy
-                to maintain.
+                I really enjoy the craft of building practical software.I care a lot about building 
+                interfaces that feel intuitive, load fast, and are easy to maintain.
               </p>
               <p>
                 I'm currently improving through real projects—figuring out
