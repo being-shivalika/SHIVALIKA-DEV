@@ -12,7 +12,7 @@ export default function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/case-studies/mmdu" element={<CaseStudyMMDU />} />
+          <Route path="/case-studies/sketch" element={<CaseStudyMMDU />} />
         </Routes>
       </div>
     </Router>

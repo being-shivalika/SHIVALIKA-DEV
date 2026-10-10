@@ -4,7 +4,7 @@ import { projects } from "../data/portfolioData";
 import { Tape } from "../components/Interactive";
 
 export default function CaseStudyMMDU() {
-  const project = projects.find(p => p.id === "mmdu-incentive-management");
+  const project = projects.find(p => p.id === "sketch");
 
   return (
     <main className="bg-bg text-text min-h-screen pt-24 pb-32">
@@ -27,7 +27,7 @@ export default function CaseStudyMMDU() {
           {project.title}
         </h1>
         <p className="text-xl md:text-2xl text-text-muted max-w-3xl leading-relaxed">
-          Simplifying complex multi-role institutional workflows through a unified, role-based incentive management platform.
+          An editorial website concept exploring expressive typography, asymmetric compositions, and photography-led storytelling to create a distinctive digital experience for a restaurant.
         </p>
       </header>
 
@@ -50,9 +50,9 @@ export default function CaseStudyMMDU() {
         {/* Context & Problem */}
         <section>
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-olive/10 text-olive rounded-full text-xs font-mono font-bold mb-6 uppercase tracking-wider">
-            Context
+            Overview
           </div>
-          <h2 className="text-3xl font-bold mb-6">The Challenge</h2>
+          <h2 className="text-3xl font-bold mb-6">The Concept</h2>
           <div className="prose prose-lg text-text-muted">
             <p className="mb-6">{project.caseStudy.context}</p>
             <p className="p-6 bg-border/20 border-l-4 border-olive italic">
@@ -64,19 +64,19 @@ export default function CaseStudyMMDU() {
         {/* Roles & Workflow */}
         <section>
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-skyBlue/20 text-skyBlue rounded-full text-xs font-mono font-bold mb-6 uppercase tracking-wider">
-            Architecture
+            Design
           </div>
-          <h2 className="text-3xl font-bold mb-6">Role-Based Workflows</h2>
+          <h2 className="text-3xl font-bold mb-6">Key Implementations</h2>
           <p className="text-lg text-text-muted mb-8 leading-relaxed">
-            A key requirement was ensuring that different institutional levels had precise visibility and authority over specific stages of a claim.
+            The project translates an existing restaurant identity into a digital experience with a focus on visual storytelling and responsive presentation.
           </p>
           
           <div className="grid sm:grid-cols-2 gap-4 mb-8">
             {[
-              { role: "Faculty", desc: "Submit claims, track status, view guidelines." },
-              { role: "HOD / Principal", desc: "Department-level review and initial approval." },
-              { role: "Director / RPC", desc: "Institutional review and research validation." },
-              { role: "Accounts", desc: "Financial processing and final disbursement." }
+              { role: "Homepage", desc: "The restaurant homepage" },
+              { role: "Photography", desc: "Photography-led sections" },
+              { role: "Gallery", desc: "Curated gallery" },
+              { role: "Information", desc: "Relevant restaurant information" }
             ].map((r, i) => (
               <div key={i} className="p-6 bg-white border border-border shadow-sm">
                 <h4 className="font-bold text-lg mb-2">{r.role}</h4>
@@ -85,7 +85,7 @@ export default function CaseStudyMMDU() {
             ))}
           </div>
           <p className="font-mono text-sm text-text bg-bg-alt p-4 border border-border/50">
-            Workflow: {project.caseStudy.workflow}
+            Flow: {project.caseStudy.workflow}
           </p>
         </section>
 
@@ -103,18 +103,18 @@ export default function CaseStudyMMDU() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
              <div className="p-6 bg-bg-alt border border-border">
                 <Layout className="mb-4 text-olive" size={24} />
-                <h3 className="font-bold mb-2">Frontend</h3>
-                <p className="text-sm text-text-muted">Built with React and Tailwind CSS for a clean, highly responsive dashboard interface.</p>
+                <h3 className="font-bold mb-2">Typography</h3>
+                <p className="text-sm text-text-muted">Expressive serif typography</p>
              </div>
              <div className="p-6 bg-bg-alt border border-border">
                 <Server className="mb-4 text-skyBlue" size={24} />
-                <h3 className="font-bold mb-2">Backend</h3>
-                <p className="text-sm text-text-muted">Node.js and Express powering secure, role-based REST APIs.</p>
+                <h3 className="font-bold mb-2">Layout</h3>
+                <p className="text-sm text-text-muted">Restrained editorial layout and asymmetric image compositions.</p>
              </div>
              <div className="p-6 bg-bg-alt border border-border">
                 <Shield className="mb-4 text-butter" size={24} />
-                <h3 className="font-bold mb-2">Security</h3>
-                <p className="text-sm text-text-muted">Strict JWT authentication and role-based route protection.</p>
+                <h3 className="font-bold mb-2">Visuals</h3>
+                <p className="text-sm text-text-muted">Warm neutral surfaces prioritizing photography.</p>
              </div>
           </div>
         </section>

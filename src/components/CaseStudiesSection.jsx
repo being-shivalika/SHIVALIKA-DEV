@@ -5,7 +5,7 @@ import { DraggableObject, Sticker, Tape } from "./Interactive";
 
 export default function CaseStudiesSection() {
   const mmduProject = projects.find(
-    (p) => p.id === "mmdu-incentive-management",
+    (p) => p.id === "sketch",
   );
 
   return (
@@ -20,7 +20,7 @@ export default function CaseStudiesSection() {
 
         {/* Featured Case Study Card */}
         <Link
-          to="/case-studies/mmdu"
+          to="/case-studies/sketch"
           className="group block relative w-full border border-border bg-white shadow-paper hover:shadow-lg transition-all duration-500 overflow-hidden"
         >
           {/* Subtle hover gradient */}
@@ -42,17 +42,15 @@ export default function CaseStudiesSection() {
                 </h3>
 
                 <p className="text-text-muted mb-8 leading-relaxed">
-                  A role-based workflow system designed to digitize the
-                  submission, review, verification and processing of university
-                  incentive claims and research-related submissions.
+                  An editorial website concept exploring expressive typography, asymmetric compositions, and photography-led storytelling to create a distinctive digital experience for a restaurant.
                 </p>
 
                 <ul className="space-y-3 mb-12">
                   {[
-                    "University incentive management platform",
-                    "Role-based workflow for Faculty, HOD, Principal, Director, Accounts & Admin",
-                    "Claim and publication submission workflows",
-                    "Department-level review and approval processes",
+                    "Warm neutral surfaces and expressive serif typography",
+                    "Asymmetric image compositions",
+                    "Restrained editorial layout",
+                    "Curated gallery and photography-led sections",
                   ].map((feature, i) => (
                     <li
                       key={i}

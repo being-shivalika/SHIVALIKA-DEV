@@ -1,68 +1,64 @@
 export const projects = [
   {
-    id: "optimandi",
-    title: "OptiMandi",
-    description: "AI-powered agricultural market intelligence system",
+    id: "kalsang",
+    title: "Kalsang",
+    description: "An atmospheric restaurant website concept combining video-led visuals, a burgundy-and-gold palette, categorized menu presentation, and essential visitor information in a cohesive responsive experience.",
     tags: [
-      "React",
-      "Tailwind CSS",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Google Gemini API",
+      "Restaurant Website Concept",
+      "Independent Concept"
     ],
-    role: "Full-stack AI application",
+    role: "Website Concept",
     overview:
-      "OptiMandi is a full-stack decision-support platform designed to turn unstructured agricultural mandi data into structured, actionable insights for market and procurement decisions. The system allows users to upload raw mandi data, processes the information, uses Google Gemini for AI-powered analysis, and presents the resulting market insights, demand-supply gaps and recommended actions through a dashboard.",
+      "An atmospheric restaurant website concept combining video-led visuals, a burgundy-and-gold palette, categorized menu presentation, and essential visitor information in a cohesive responsive experience.",
     features: [
-      "User authentication",
-      "Upload mandi data",
-      "Parse and structure data",
-      "AI analysis",
-      "Demand-supply gap detection",
+      "Video-backed hero",
+      "Restaurant introduction",
+      "Categorized menu",
+      "Atmosphere gallery",
+      "Location and contact"
     ],
-    live: "https://opti-mandi.vercel.app/",
-    code: "https://github.com/being-shivalika/OptiMandi",
-    image: "/optimandi.png",
+    live: "https://kalsang-seven.vercel.app/",
+    code: "#",
+    image: "/Kalsang.png",
   },
   {
-    id: "mmdu-incentive-management",
-    title: "MMDU Incentive Management System",
+    id: "sketch",
+    title: "Sketch",
     description:
-      "Real-world university incentive and research claim management system",
-    tags: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "MongoDB"],
-    role: "Real-world workflow management system",
+      "An editorial website concept exploring expressive typography, asymmetric compositions, and photography-led storytelling to create a distinctive digital experience for a restaurant.",
+    tags: ["Restaurant Website Concept", "Independent Concept"],
+    role: "Website Concept",
     overview:
-      "A role-based university workflow system designed to digitize the submission, review, verification and processing of faculty and student incentive claims and research-related submissions. The system replaces fragmented manual workflows with a structured digital process where submissions move through the appropriate institutional review stages.",
+      "An editorial website concept exploring expressive typography, asymmetric compositions, and photography-led storytelling to create a distinctive digital experience for a restaurant.",
     features: [
-      "Role-based access",
-      "Claim and publication submission",
-      "Department review",
-      "Finance processing",
+      "Photography-led sections",
+      "Curated gallery",
+      "Responsive presentation",
+      "Visual storytelling",
     ],
-    live: "#",
+    live: "https://sketch-panchkula.vercel.app/",
     code: "#",
-    image: "/MMDU.png",
+    image: "/Sketch.png",
     caseStudy: {
       context:
-        "What the existing university process looked like and why digitization was needed.",
+        "An editorial website concept exploring expressive typography, asymmetric compositions, and photography-led storytelling to create a distinctive digital experience for a restaurant.",
       problem:
-        "The operational problems caused by fragmented/manual submission and review workflows.",
+        "Designing for warm neutral surfaces, expressive serif typography, asymmetric image compositions, and a restrained editorial layout.",
       approach:
-        "How the workflow was translated into a role-based application.",
-      system: "Roles, permissions, dashboards and workflow states.",
+        "Translating a restaurant's identity into a digital experience focused on visual storytelling, gallery organization, and responsive presentation.",
+      system: "The restaurant homepage, photography-led sections, curated gallery, and relevant restaurant information.",
       workflow:
-        "Submission → Review → Verification → Approval → Finance → Completion",
+        "Visual storytelling → Gallery organization → Responsive presentation → Identity translation",
       technicalImplementation: [
-        "React",
-        "Vite",
-        "Tailwind CSS",
-        "Role-based routing",
-        "Backend/API integration",
+        "Warm neutral surfaces",
+        "Expressive serif typography",
+        "Asymmetric image compositions",
+        "Restrained editorial layout",
+        "Curated gallery"
       ],
       learned:
-        "Focus on translating real requirements into software, handling role-based workflows.",
-      currentStatus: "The project is actively being refined.",
+        "This project demonstrates the ability to translate visual brand identity into a cohesive, responsive digital experience driven by editorial design and structured information.",
+      currentStatus: "This is an independent concept project demonstrating editorial web design.",
     },
     images: {
       heroImage: "/mmdu-hero.png",
