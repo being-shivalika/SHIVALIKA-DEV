@@ -83,8 +83,18 @@ export default function Contact() {
 
         {/* Simple text links for socials */}
         <div className="flex flex-wrap justify-center gap-8 md:gap-16 mb-24">
-          <button>get started </button>
 
+          <a
+            href="/Shivalika_Mehra_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-lg font-bold hover:text-accent transition-colors flex items-center gap-1"
+          >
+            Resume{" "}
+            <span className="font-mono text-sm font-normal text-text-muted">
+              ↗
+            </span>
+          </a>
           <a
             href="https://github.com/being-shivalika"
             target="_blank"
