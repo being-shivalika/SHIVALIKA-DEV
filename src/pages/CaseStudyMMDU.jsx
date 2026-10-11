@@ -26,9 +26,22 @@ export default function CaseStudyMMDU() {
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
           {project.title}
         </h1>
-        <p className="text-xl md:text-2xl text-text-muted max-w-3xl leading-relaxed">
+        <p className="text-xl md:text-2xl text-text-muted max-w-3xl leading-relaxed mb-8">
           An editorial website concept exploring expressive typography, asymmetric compositions, and photography-led storytelling to create a distinctive digital experience for a restaurant.
         </p>
+
+        {project?.live && (
+          <div className="flex items-center gap-4 flex-wrap">
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-text text-white font-semibold rounded-full hover:bg-olive transition-colors shadow-sm"
+            >
+              Visit Live Website <ExternalLink size={16} />
+            </a>
+          </div>
+        )}
       </header>
 
       {/* Hero Image */}
@@ -36,7 +49,19 @@ export default function CaseStudyMMDU() {
         <div className="w-full aspect-[21/9] bg-white p-2 md:p-4 shadow-paper border border-border relative">
           <div className="w-full h-full bg-bg-alt border border-border/50 relative overflow-hidden">
              {project.image && (
-               <img src={project.image} alt="System Dashboard" className="w-full h-full object-cover" />
+               <a
+                 href={project.live}
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 className="block w-full h-full group"
+                 title="Open live website"
+               >
+                 <img
+                   src={project.image}
+                   alt={project.title}
+                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+                 />
+               </a>
              )}
           </div>
           <Tape rotate={-3} className="top-4 left-1/4" />
@@ -126,6 +151,19 @@ export default function CaseStudyMMDU() {
             <p>{project.caseStudy.learned}</p>
             <p>{project.caseStudy.currentStatus}</p>
           </div>
+
+          {project?.live && (
+            <div className="mt-8">
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-text text-white font-semibold rounded-full hover:bg-olive transition-colors shadow-sm"
+              >
+                Visit Live Website <ExternalLink size={16} />
+              </a>
+            </div>
+          )}
         </section>
 
       </article>
